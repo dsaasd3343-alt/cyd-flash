@@ -21,12 +21,17 @@ b{color:#fff}
 .btn{display:block;text-align:center;background:#3DDC84;color:#0B0D1A;font-weight:700;padding:15px;border-radius:12px;text-decoration:none;font-size:16px;border:0;width:100%;cursor:pointer}
 .btn2{background:#4DA3FF}
 .ok{background:#12261A;border:1px solid #2C6B41;border-radius:12px;padding:13px;margin-top:12px;font-size:14px;color:#7ED9A0}
+#verBadge{display:inline-block;margin:0 0 14px;padding:8px 16px;border-radius:999px;
+ background:rgba(255,213,74,.14);border:1px solid rgba(255,213,74,.55);color:#FFD54A;
+ font-size:16px;font-weight:700;letter-spacing:.3px}
+#verBadge b{color:#fff;font-size:18px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Future CYD — بلوتوث فقط</h1>
   <div class="sub">بلا واي فاي، بلا إنترنت، بلا سيرفر — الإشعارات تمر بالبلوتوث مباشرة</div>
+  <div id="verBadge">الإصدار: <b id="verNum">…</b></div>
 
   <div class="ok">هذا البناء ما فيه واي فاي أبداً: لا ntfy ولا بورتال ولا اتصال شبكة. البلوتوث فقط + أيقونة التطبيق واسمه.</div>
 
@@ -35,7 +40,7 @@ b{color:#fff}
     <p>افتح الصفحة من كروم على كمبيوتر، وصّل الشاشة بكابل USB، واضغط الزر.</p>
     <p style="margin-top:14px">
       <esp-web-install-button manifest="manifest.json">
-        <button slot="activate" class="btn">تنصيب فيرموير بلوتوث فقط</button>
+        <button slot="activate" class="btn" id="act">تنصيب فيرموير بلوتوث فقط</button>
         <span slot="unsupported">افتح الصفحة من كروم على كمبيوتر</span>
         <span slot="not-allowed">لازم HTTPS</span>
       </esp-web-install-button>
@@ -58,5 +63,20 @@ b{color:#fff}
     </ol>
   </div>
 </div>
+<script>
+(function () {
+  var badge = document.getElementById('verNum');
+  var act   = document.getElementById('act');
+  function paint(v) {
+    if (badge) badge.textContent = v;
+    if (act)   act.textContent = 'تنصيب فيرموير بلوتوث فقط — ' + v;
+    document.title = 'Future CYD ' + v + ' — بلوتوث فقط';
+  }
+  fetch('manifest.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function (r) { return r.json(); })
+    .then(function (j) { paint(j.version || '?'); })
+    .catch(function () { paint('?'); });
+})();
+</script>
 </body>
 </html>

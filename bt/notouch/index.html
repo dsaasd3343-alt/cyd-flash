@@ -4,11 +4,20 @@
 <style>body{background:#0B0D1A;color:#E8E8EE;font-family:system-ui,Tahoma,sans-serif;padding:24px;line-height:1.9}
 h1{font-size:20px;color:#3DDC84}.btn{display:block;text-align:center;background:#3DDC84;color:#0B0D1A;font-weight:700;
 padding:15px;border-radius:12px;border:0;width:100%;font-size:16px;cursor:pointer}p{color:#C3C7D6;font-size:14px}</style>
-</head><body><div style="max-width:640px;margin:0 auto">
+<style>#verBadge{display:inline-block;margin:6px 0 14px;padding:7px 14px;border-radius:999px;
+background:rgba(255,213,74,.14);border:1px solid rgba(255,213,74,.55);color:#FFD54A;font-size:15px;font-weight:700}
+#verBadge b{color:#fff;font-size:17px}</style></head><body><div style="max-width:640px;margin:0 auto">
 <h1>اختبار: بلوتوث بدون لمس</h1>
-<p>هذه نفس النسخة 7.0 لكن قراءة اللمس مطفية تماماً. الغرض منها معرفة هل اللمس هو سبب انقطاع البلوتوث.</p>
+<div id="verBadge">الإصدار: <b id="verNum">…</b></div>
+<p>هذه نفس النسخة لكن قراءة اللمس مطفية تماماً. الغرض منها معرفة هل اللمس هو سبب انقطاع البلوتوث.</p>
 <p>فلّشها واقترن بالجوال. إذا اشتغل الاتصال هنا وفشل بالنسخة العادية، فاللمس هو السبب.</p>
 <esp-web-install-button manifest="manifest.json">
-<button slot="activate" class="btn">تنصيب نسخة بدون لمس</button>
+<button slot="activate" class="btn" id="act">تنصيب نسخة بدون لمس</button>
 <span slot="unsupported">افتح الصفحة بكروم على كمبيوتر</span></esp-web-install-button>
-</div></body></html>
+</div><script>
+fetch('manifest.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  var b=document.getElementById('verNum'); if(b) b.textContent=j.version||'?';
+  var a=document.getElementById('act'); if(a) a.textContent='تنصيب نسخة بدون لمس — '+(j.version||'?');
+}).catch(function(){});
+</script>
+</body></html>
