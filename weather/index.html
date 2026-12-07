@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تثبيت CYD Weather + Notifications v1.0</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; background: #0b1220; color: #eef2ff; margin: 0; padding: 24px 16px 64px; }
+  .box { max-width: 620px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  .sub { color: #9fb0d0; margin: 0 0 20px; line-height: 1.7; }
+  .card { background: #16213a; border: 1px solid #2a3a5f; border-radius: 14px; padding: 20px; margin: 16px 0; }
+  .card h2 { font-size: 18px; margin: 0 0 10px; }
+  .card p, .card li { line-height: 1.8; color: #d7e0f5; }
+  ol, ul { padding-right: 20px; }
+  .warn { background: #3a2a10; border: 1px solid #8a6d1b; color: #ffd97a; border-radius: 10px; padding: 12px 14px; line-height: 1.7; margin: 12px 0; display: none; }
+  .err { background: #3a1414; border: 1px solid #8a2b2b; color: #ffb3b3; border-radius: 10px; padding: 12px 14px; line-height: 1.7; margin: 12px 0; display: none; }
+  .ok { background: #12351f; border: 1px solid #2b7a45; color: #a9e8bf; border-radius: 10px; padding: 12px 14px; line-height: 1.7; margin: 12px 0; display: none; }
+  .hint { color: #9fb0d0; font-size: 14px; line-height: 1.7; }
+  code { background: #0b1220; padding: 2px 6px; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
+  button.big { background: #2563eb; color: #fff; border: 0; border-radius: 12px; padding: 16px 28px; font-size: 22px; font-family: inherit; cursor: pointer; display: block; width: 100%; margin: 8px 0; }
+  button.big:disabled { background: #334155; color: #94a3b8; cursor: default; }
+  button.reload { background: #2b7a45; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 16px; cursor: pointer; margin-top: 8px; }
+  .meta { color: #8ea0c2; font-size: 13px; line-height: 1.7; }
+  .barWrap { background: #0b1220; border: 1px solid #2a3a5f; border-radius: 8px; height: 22px; margin: 12px 0 6px; overflow: hidden; display: none; }
+  .bar { background: #2563eb; height: 100%; width: 0%; transition: width .2s; }
+  .status { color: #9fb0d0; font-size: 14px; line-height: 1.7; min-height: 22px; }
+  pre.log { background: #0b1220; border: 1px solid #2a3a5f; border-radius: 8px; padding: 10px; font-size: 12px; line-height: 1.6; color: #9fb0d0; max-height: 180px; overflow: auto; direction: ltr; text-align: left; white-space: pre-wrap; word-break: break-all; display: none; margin: 12px 0 0; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🌦️ تثبيت CYD Weather + Notifications</h1>
+  <p class="sub">برنامج جديد منفصل للطقس والإشعارات — الطقس يجي من الموبايل بالبلوتوث، بدون واي فاي وبدون مفتاح. يشتغل لكل الدول والمدن: الموبايل يرسل اسم المدينة والدولة، والشاشة تعرض أي مدينة توصله.</p>
+
+  <div class="warn" id="envWarn"></div>
+  <div class="err" id="errBox"></div>
+  <div class="ok" id="okBox"></div>
+
+  <div class="card">
+    <h2>1 — ثبّت الفيرموير على الشاشة</h2>
+    <p>افتح هاي الصفحة من <b>كروم على الكمبيوتر</b>، وصّل شاشة CYD بكابل USB، واضغط زر التثبيت واختار المنفذ.</p>
+    <button class="big" id="installBtn">تثبيت CYD Weather v1.0</button>
+    <div class="barWrap" id="barWrap"><div class="bar" id="bar"></div></div>
+    <div class="status" id="status"></div>
+    <pre class="log" id="log"></pre>
+    <p class="hint" id="clickHint" style="display:none">بعد ما تدوس تثبيت، لازم تطلع نافذة صغيرة تختار بيها منفذ الـ USB (مثل USB Serial أو CP210x). إذا ما طلع شي، تأكد إن الكابل ينقل بيانات وإنك فاتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق.</p>
+    <p class="meta">النسخة: 1.0.0 &nbsp;•&nbsp; الحجم: 1,241,680 بايت &nbsp;•&nbsp; اسم البلوتوث بعد التثبيت: <code>CYD-Weather</code><br>الفيرموير ينزل من نفس الصفحة على 12 قطعة، يتجمع ويتأكد منه (SHA-256) قبل التثبيت.</p>
+  </div>
+
+  <div class="card">
+    <h2>2 — بعد التثبيت</h2>
+    <ol>
+      <li>من بلوتوث الموبايل، اقترن مع <b>CYD-Weather</b> (مو CYD-Display — هذاك البرنامج القديم).</li>
+      <li>افتح تطبيق الإشعارات وفعّل صلاحية قراءة الإشعارات.</li>
+      <li>جرّب رسالة الفحص، بعدها أي إشعار من برامجك يظهر، والطقس يظهر فوق.</li>
+    </ol>
+    <div class="warn" style="display:block">⚠️ مهم: تطبيق الموبايل الحالي (v6.1) يرسل إشعارات بس، وما يرسل الطقس بعد. لازم يتحدث حتى يرسل سطور الطقس <code>W|City|Country|Temp|Condition|Humidity|Wind</code> — التفاصيل بملف APP-UPDATE.md بالمشروع. لحد ما يتحدث التطبيق، تكدر تختبر الطقس من الكمبيوتر عن طريق منفذ USB التسلسلي (115200) بإرسال سطر مثل: <code>W|Baghdad|Iraq|24|Sunny|45|12</code></div>
+  </div>
+
+  <div class="card">
+    <h2>إذا صارت مشكلة</h2>
+    <ul>
+      <li>الزر ما يشتغل أبداً: افتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق — متصفح التطبيق يحجب الـ USB.</li>
+      <li>نافذة المنفذ ما تطلع: جرّب كابل USB ثاني (لازم ينقل بيانات، مو شحن بس)، وجرّب منفذ USB ثاني بالكمبيوتر.</li>
+      <li>طلع خطأ "الملف ما تطابق": حدّث الصفحة وحاول مرة ثانية — يعني التنزيل ما اكتمل صح.</li>
+      <li>التثبيت وقف بالنص: أعد التثبيت من جديد، وتأكد إن الشاشة ESP32-2432S028.</li>
+      <li>الشاشة ما تشتغل بعد التثبيت: أعد التثبيت وتأكد إن الكابل ثابت لحد ما يخلص.</li>
+      <li>الطقس ما يظهر: لازم التطبيق يرسل سطر الطقس — شوف خطوة 2 فوق.</li>
+    </ul>
+  </div>
+</div>
+
+<script type="module">
+  // CYD Weather v1.0 browser installer, based on the official esptool-js
+  // library (https://github.com/espressif/esptool-js, v0.7.1).
+  // The firmware is stored next to this page as 12 base64 text chunks
+  // (./bin/part-00.b64 ... part-11.b64). This page downloads them, joins
+  // them back into one binary, checks its SHA-256, then flashes the
+  // reassembled merged ESP32 image at offset 0 via Web Serial.
+  var TOTAL_CHUNKS = 12;
+  var EXPECTED_SIZE = 1241680;
+  var EXPECTED_SHA256 = "a24ce6b80f8a15ad21a799807cbbeadfe19f786a848adda3a962ff7bd693f005";
+  var ESPTOOL_JS_CDN = "https://cdn.jsdelivr.net/npm/esptool-js@0.7.1/bundle.js";
+  var ESPTOOL_JS_FALLBACK = "https://unpkg.com/esptool-js@0.7.1/bundle.js";
+
+  var btn = document.getElementById("installBtn");
+  var barWrap = document.getElementById("barWrap");
+  var bar = document.getElementById("bar");
+  var statusEl = document.getElementById("status");
+  var errBox = document.getElementById("errBox");
+  var okBox = document.getElementById("okBox");
+  var logEl = document.getElementById("log");
+
+  function setStatus(t) { statusEl.textContent = t; }
+  function setProgress(p) {
+    barWrap.style.display = "block";
+    bar.style.width = Math.max(0, Math.min(100, p)).toFixed(1) + "%";
+  }
+  function showError(msg) {
+    errBox.innerHTML = msg + '<br><button class="reload" onclick="location.reload()">تحديث الصفحة</button>';
+    errBox.style.display = "block";
+  }
+  function showOk(msg) { okBox.textContent = msg; okBox.style.display = "block"; }
+  function logLine(s) {
+    logEl.style.display = "block";
+    logEl.textContent += s + "\n";
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  function b64ToBytes(b64) {
+    var bin = atob(b64.replace(/\s+/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  async function sha256Hex(bytes) {
+    var hash = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.prototype.map.call(new Uint8Array(hash), function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  async function loadEspTool() {
+    try {
+      return await import(ESPTOOL_JS_CDN);
+    } catch (e) {
+      return await import(ESPTOOL_JS_FALLBACK);
+    }
+  }
+
+  async function install() {
+    errBox.style.display = "none";
+    okBox.style.display = "none";
+    btn.disabled = true;
+    document.getElementById("clickHint").style.display = "block";
+    var transport = null;
+    try {
+      // 1. Download the 12 base64 chunks and reassemble the binary.
+      var image = new Uint8Array(EXPECTED_SIZE);
+      var offset = 0;
+      for (var i = 0; i < TOTAL_CHUNKS; i++) {
+        setStatus("جاري تنزيل الفيرموير... قطعة " + (i + 1) + " من " + TOTAL_CHUNKS);
+        setProgress(((i) / TOTAL_CHUNKS) * 40);
+        var res = await fetch("./bin/part-" + pad2(i) + ".b64", { cache: "no-store" });
+        if (!res.ok) throw new Error("ما قدرت أنزل قطعة الفيرموير رقم " + (i + 1) + " (HTTP " + res.status + "). حدّث الصفحة وحاول مرة ثانية.");
+        var piece = b64ToBytes(await res.text());
+        image.set(piece, offset);
+        offset += piece.length;
+      }
+      if (offset !== EXPECTED_SIZE) throw new Error("حجم الفيرموير بعد التجميع مو صحيح (" + offset + " بدل " + EXPECTED_SIZE + "). حدّث الصفحة وحاول مرة ثانية.");
+      setProgress(40);
+      setStatus("جاري التأكد من الفيرموير...");
+      var digest = await sha256Hex(image);
+      if (digest !== EXPECTED_SHA256) throw new Error("الملف ما تطابق بعد التنزيل (SHA-256 مختلف). حدّث الصفحة وحاول مرة ثانية.");
+      setProgress(45);
+      setStatus("تم التأكد من الفيرموير. جاري تحميل مكتبة التثبيت...");
+
+      // 2. Load esptool-js (official Espressif library, v0.7.1).
+      var esp = await loadEspTool();
+      var ESPLoader = esp.ESPLoader;
+      var Transport = esp.Transport;
+      if (!ESPLoader || !Transport) throw new Error("مكتبة التثبيت ما تحملت. تأكد من الإنترنت وحدّث الصفحة.");
+      setStatus("اختار منفذ الـ USB من النافذة اللي راح تطلع...");
+      setProgress(50);
+
+      // 3. Connect to the board over Web Serial.
+      var port = await navigator.serial.requestPort();
+      transport = new Transport(port, true);
+      var esploader = new ESPLoader({
+        transport: transport,
+        baudrate: 115200,
+        terminal: {
+          clean: function () { logEl.textContent = ""; },
+          writeLine: function (d) { logLine(d); },
+          write: function (d) { logLine(d); }
+        }
+      });
+      setStatus("جاري الاتصال بالشاشة...");
+      var chip = await esploader.main();
+      setStatus("متصل: " + chip + " — جاري التثبيت، لا تفصل الكابل...");
+
+      // 4. Flash the merged image at offset 0 (bootloader + partitions + app).
+      await esploader.writeFlash({
+        fileArray: [{ data: image, address: 0 }],
+        flashMode: "dio",
+        flashFreq: "40m",
+        flashSize: "4MB",
+        eraseAll: false,
+        compress: true,
+        reportProgress: function (fileIndex, written, total) {
+          setProgress(50 + (written / total) * 45);
+          setStatus("جاري التثبيت... " + ((written / total) * 100).toFixed(0) + "% — لا تفصل الكابل");
+        }
+      });
+      setProgress(97);
+      setStatus("جاري إعادة تشغيل الشاشة...");
+      await esploader.after("hard_reset");
+      await transport.disconnect();
+      transport = null;
+      setProgress(100);
+      setStatus("");
+      showOk("✅ تم التثبيت بنجاح! الشاشة راح تشتغل ببرنامج CYD Weather v1.0. هسه اقترن بالبلوتوث مع CYD-Weather (شوف خطوة 2 فوق).");
+      btn.textContent = "تم التثبيت ✅";
+    } catch (e) {
+      if (transport) { try { await transport.disconnect(); } catch (ignored) {} }
+      var msg = (e && e.message) ? e.message : String(e);
+      if (e && e.name === "NotFoundError") msg = "ما اخترت منفذ USB. اضغط تثبيت مرة ثانية واختار المنفذ من النافذة.";
+      setStatus("");
+      showError("صار خطأ أثناء التثبيت: " + msg);
+      btn.disabled = false;
+      btn.textContent = "حاول التثبيت مرة ثانية";
+    }
+  }
+
+  btn.addEventListener("click", install);
+
+  // Environment check: secure context, Web Serial, embedded in-app browser.
+  (function () {
+    var w = document.getElementById("envWarn");
+    var msg = "";
+    if (!window.isSecureContext) {
+      msg = "الصفحة مو مفتوحة باتصال آمن (HTTPS). افتحها من كروم على الكمبيوتر برابط يبدأ بـ https.";
+    } else if (!("serial" in navigator)) {
+      msg = "هالمتصفح ما يدعم الـ USB (Web Serial). افتح الصفحة من كروم أو Edge على الكمبيوتر.";
+    } else if (window.self !== window.top) {
+      msg = "الصفحة مفتوحة داخل تطبيق أو نافذة ثانية، والـ USB ينحظر هناك. افتح الرابط مباشرة من كروم على الكمبيوتر.";
+    }
+    if (msg) { w.textContent = msg; w.style.display = "block"; }
+  })();
+</script>
+</body>
+</html>
