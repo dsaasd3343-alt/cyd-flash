@@ -14,8 +14,10 @@
   .card h2 { font-size: 18px; margin: 0 0 10px; }
   .card p, .card li { line-height: 1.8; color: #d7e0f5; }
   ol, ul { padding-right: 20px; }
-  esp-web-install-button { display: block; margin: 8px 0; }
-  esp-web-install-button::part(button) { font-size: 22px !important; padding: 16px 28px !important; border-radius: 12px !important; }
+  esp-web-install-button { display: block; margin: 14px 0; }
+  button.bigbtn { display: block; width: 100%; background: #1f9d4d; color: #fff; border: 0; border-radius: 14px; padding: 20px 28px; font-size: 24px; font-weight: bold; font-family: inherit; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+  button.bigbtn:hover { background: #25b558; }
+  button.bigbtn:active { background: #17803d; }
   .warn { background: #3a2a10; border: 1px solid #8a6d1b; color: #ffd97a; border-radius: 10px; padding: 12px 14px; line-height: 1.7; margin: 12px 0; }
   .err { background: #3a1414; border: 1px solid #8a2b2b; color: #ffb3b3; border-radius: 10px; padding: 12px 14px; line-height: 1.7; margin: 12px 0; display: none; }
   .hint { color: #9fb0d0; font-size: 14px; line-height: 1.7; }
@@ -39,7 +41,7 @@
     <p>افتح هاي الصفحة من <b>كروم على الكمبيوتر</b>، وصّل شاشة CYD بكابل USB (ينقل بيانات)، واضغط زر التثبيت واختار المنفذ.</p>
     <div class="warn">⚠️ التثبيت يستبدل البرنامج الموجود حالياً على الشاشة. إذا تريد ترجع للبرنامج القديم بعدين، لازم تعيد تثبيته من صفحته.</div>
     <esp-web-install-button id="installBtn">
-      <span slot="activate" id="activateLabel">جاري تجهيز ملف التثبيت…</span>
+      <button slot="activate" id="activateLabel" class="bigbtn" type="button">⏳ جاري تجهيز ملف التثبيت…</button>
       <span slot="unsupported">المتصفح ما يدعم التثبيت — افتح الصفحة من كروم على الكمبيوتر</span>
       <span slot="not-allowed">المتصفح حجب الـ USB — افتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق</span>
     </esp-web-install-button>
@@ -115,6 +117,7 @@
 
   document.getElementById('installBtn').addEventListener('click', function () {
     document.getElementById('clickHint').style.display = 'block';
+    if (!componentReady()) document.getElementById('libErr').style.display = 'block';
   });
 
   // The firmware is stored base64-encoded (firmware.b64) so it can be
@@ -138,7 +141,7 @@
       };
       var manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
       document.getElementById('installBtn').setAttribute('manifest', manifestUrl);
-      label.textContent = 'تثبيت CYD-Photo v1.0';
+      label.textContent = '▶ تثبيت CYD-Photo v1.0 — اضغط هنا';
     } catch (e) {
       label.textContent = 'تعذر تجهيز ملف التثبيت — حدّث الصفحة';
       document.getElementById('libErr').style.display = 'block';
