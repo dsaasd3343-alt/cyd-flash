@@ -1,1 +1,1 @@
-{"builds": [{"chipFamily": "ESP32", "improv": false, "parts": [{"offset": 0, "path": "CYD-Photo-v1.20.bin"}]}], "name": "CYD-Photo", "new_install_prompt_erase": true, "version": "1.20"}
+{"builds": [{"chipFamily": "ESP32", "improv": false, "parts": [{"offset": 0, "path": "CYD-Photo-v1.21.bin"}]}], "name": "CYD-Photo", "new_install_prompt_erase": true, "version": "1.21"}
