@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تثبيت CYD-Photo v1.0 — إشعارات وصور</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; background: #0b1220; color: #eef2ff; margin: 0; padding: 24px 16px 64px; }
+  .box { max-width: 620px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  .sub { color: #9fb0d0; margin: 0 0 20px; line-height: 1.7; }
+  .card { background: #16213a; border: 1px solid #2a3a5f; border-radius: 14px; padding: 20px; margin: 16px 0; }
+  .card h2 { font-size: 18px; margin: 0 0 10px; }
+  .card p, .card li { line-height: 1.8; color: #d7e0f5; }
+  ol, ul { padding-right: 20px; }
+  esp-web-install-button { display: block; margin: 8px 0; }
+  esp-web-install-button::part(button) { font-size: 22px !important; padding: 16px 28px !important; border-radius: 12px !important; }
+  .warn { background: #3a2a10; border: 1px solid #8a6d1b; color: #ffd97a; border-radius: 10px; padding: 12px 14px; line-height: 1.7; margin: 12px 0; }
+  .err { background: #3a1414; border: 1px solid #8a2b2b; color: #ffb3b3; border-radius: 10px; padding: 12px 14px; line-height: 1.7; margin: 12px 0; display: none; }
+  .hint { color: #9fb0d0; font-size: 14px; line-height: 1.7; }
+  code { background: #0b1220; padding: 2px 6px; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
+  button.reload { background: #2b7a45; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-size: 16px; cursor: pointer; margin-top: 8px; }
+  .meta { color: #8ea0c2; font-size: 13px; line-height: 1.7; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🖼️ تثبيت CYD-Photo</h1>
+  <p class="sub">برنامج جديد منفصل لشاشة CYD: إشعارات الموبايل + عرض صور، وإطارات فيديو صغيرة بمعدل منخفض يرسلها الموبايل بالبلوتوث. بدون واي فاي.</p>
+
+  <div class="warn" id="envWarn" style="display:none"></div>
+  <div class="err" id="libErr">مكتبة التثبيت ما تحملت. تأكد من الإنترنت واضغط تحديث الصفحة.
+    <br><button class="reload" onclick="location.reload()">تحديث الصفحة</button>
+  </div>
+
+  <div class="card">
+    <h2>1 — ثبّت الفيرموير على الشاشة</h2>
+    <p>افتح هاي الصفحة من <b>كروم على الكمبيوتر</b>، وصّل شاشة CYD بكابل USB (ينقل بيانات)، واضغط زر التثبيت واختار المنفذ.</p>
+    <div class="warn">⚠️ التثبيت يستبدل البرنامج الموجود حالياً على الشاشة. إذا تريد ترجع للبرنامج القديم بعدين، لازم تعيد تثبيته من صفحته.</div>
+    <esp-web-install-button id="installBtn">
+      <span slot="activate" id="activateLabel">جاري تجهيز ملف التثبيت…</span>
+      <span slot="unsupported">المتصفح ما يدعم التثبيت — افتح الصفحة من كروم على الكمبيوتر</span>
+      <span slot="not-allowed">المتصفح حجب الـ USB — افتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق</span>
+    </esp-web-install-button>
+    <p class="hint" id="clickHint" style="display:none">بعد ما تدوس تثبيت، لازم تطلع نافذة صغيرة تختار بيها منفذ الـ USB (مثل USB Serial أو CP210x). إذا ما طلع شي، تأكد إن الكابل ينقل بيانات وإنك فاتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق.</p>
+    <p class="meta">النسخة: 1.0.0 • الملف: CYD-Photo-v1.0.bin • الحجم: 1,239,232 بايت • اسم البلوتوث بعد التثبيت: <code>CYD-Photo</code><br>SHA256: 025ca53e463a8f9276fa2682563c0fc368ec383672577f6bd7514f8dafd3b967</p>
+  </div>
+
+  <div class="card">
+    <h2>2 — بعد التثبيت</h2>
+    <ol>
+      <li>الشاشة تطلع اسم <b>CYD-Photo</b> و«بانتظار الاتصال بالموبايل».</li>
+      <li>من بلوتوث الموبايل، اقترن مع <b>CYD-Photo</b>.</li>
+      <li>افتح تطبيق الموبايل وفعّل صلاحية قراءة الإشعارات، وجرّب رسالة الفحص ثم إرسال صورة.</li>
+      <li>الصورة تبقى على الشاشة؛ المس الشاشة حتى ترجع للإشعارات. إشعار جديد يقطع الصورة ويظهر بالقائمة.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>فيديو ويوتيوب — بصراحة</h2>
+    <p>الشاشة وحدها ما تكدر تشغّل يوتيوب مباشرة (ما بيها متصفح ولا فك فيديو). الطريق: الموبايل يشغّل الفيديو ويرسل إطارات صغيرة للشاشة بالبلوتوث. المعدل الواقعي: صورة كاملة 320×240 حوالي إطار واحد بالثانية، وإطار 160×120 حوالي 2–4 إطارات بالثانية، و128×96 حوالي 3–6. يعني حركة بسيطة، مو فيديو سلس، والصوت يبقى بالموبايل.</p>
+  </div>
+
+  <div class="card">
+    <h2>طريقة بديلة (إذا زر التثبيت ما اشتغل)</h2>
+    <p>حدّث الصفحة من كروم على الكمبيوتر وانتظر زر التثبيت يجهز، ثم اضغطه واختار منفذ الشاشة.</p>
+  </div>
+
+  <div class="card">
+    <h2>إذا صارت مشكلة</h2>
+    <ul>
+      <li>الزر ما يشتغل أبداً: افتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق — متصفح التطبيق يحجب الـ USB.</li>
+      <li>نافذة المنفذ ما تطلع: جرّب كابل USB ثاني (لازم ينقل بيانات، مو شحن بس)، وجرّب منفذ USB ثاني بالكمبيوتر.</li>
+      <li>الشاشة ما تشتغل بعد التثبيت: أعد التثبيت مع مسح البيانات (Erase)، وتأكد إن الشاشة ESP32-2432S028.</li>
+      <li>البلوتوث ما يظهر: أعد تشغيل الشاشة، وامسح الاقتران القديم من الموبايل ثم ابحث من جديد عن <code>CYD-Photo</code>.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  function loadScript(src, onload, onerror) {
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = src;
+    s.onload = onload;
+    s.onerror = onerror;
+    document.head.appendChild(s);
+  }
+  function componentReady() {
+    return !!customElements.get('esp-web-install-button');
+  }
+  function showLibError() {
+    if (!componentReady()) document.getElementById('libErr').style.display = 'block';
+  }
+  loadScript(
+    'https://cdn.jsdelivr.net/npm/esp-web-tools@10.5.2/dist/web/install-button.js',
+    function () { setTimeout(function () { if (!componentReady()) loadScript('https://unpkg.com/esp-web-tools@10/dist/web/install-button.js', null, showLibError); }, 500); },
+    function () { loadScript('https://unpkg.com/esp-web-tools@10/dist/web/install-button.js', null, showLibError); }
+  );
+  setTimeout(showLibError, 3500);
+
+  (function () {
+    var w = document.getElementById('envWarn');
+    var msg = '';
+    if (!window.isSecureContext) {
+      msg = 'الصفحة مو مفتوحة باتصال آمن (HTTPS). افتحها من كروم على الكمبيوتر برابط يبدأ بـ https.';
+    } else if (!('serial' in navigator)) {
+      msg = 'هالمتصفح ما يدعم الـ USB (Web Serial). افتح الصفحة من كروم أو Edge على الكمبيوتر.';
+    } else if (window.self !== window.top) {
+      msg = 'الصفحة مفتوحة داخل تطبيق أو نافذة ثانية، والـ USB ينحظر هناك. افتح الرابط مباشرة من كروم على الكمبيوتر.';
+    }
+    if (msg) { w.textContent = msg; w.style.display = 'block'; }
+  })();
+
+  document.getElementById('installBtn').addEventListener('click', function () {
+    document.getElementById('clickHint').style.display = 'block';
+  });
+
+  // The firmware is stored base64-encoded (firmware.b64) so it can be
+  // published as text; decode it here and hand ESP Web Tools a manifest
+  // that points at the decoded binary blob.
+  (async function () {
+    var label = document.getElementById('activateLabel');
+    try {
+      var resp = await fetch('./firmware.b64');
+      if (!resp.ok) throw new Error('firmware download failed: ' + resp.status);
+      var b64 = (await resp.text()).replace(/\s+/g, '');
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var binUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+      var manifest = {
+        name: 'CYD-Photo',
+        version: '1.0.0',
+        new_install_prompt_erase: true,
+        builds: [{ chipFamily: 'ESP32', improv: false, parts: [{ path: binUrl, offset: 0 }] }]
+      };
+      var manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+      document.getElementById('installBtn').setAttribute('manifest', manifestUrl);
+      label.textContent = 'تثبيت CYD-Photo v1.0';
+    } catch (e) {
+      label.textContent = 'تعذر تجهيز ملف التثبيت — حدّث الصفحة';
+      document.getElementById('libErr').style.display = 'block';
+    }
+  })();
+</script>
+</body>
+</html>
