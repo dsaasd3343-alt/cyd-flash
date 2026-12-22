@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تثبيت CYD-Photo v1.2 — إشعارات وصور</title>
+<title>تثبيت CYD-Photo v1.3 — إشعارات وصور</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; background: #0b1220; color: #eef2ff; margin: 0; padding: 24px 16px 64px; }
@@ -46,7 +46,7 @@
       <span slot="not-allowed">المتصفح حجب الـ USB — افتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق</span>
     </esp-web-install-button>
     <p class="hint" id="clickHint" style="display:none">بعد ما تدوس تثبيت، لازم تطلع نافذة صغيرة تختار بيها منفذ الـ USB (مثل USB Serial أو CP210x). إذا ما طلع شي، تأكد إن الكابل ينقل بيانات وإنك فاتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق.</p>
-    <p class="meta">النسخة: 1.2 • الملف: CYD-Photo-v1.2.bin • الحجم: 1,242,816 بايت • اسم البلوتوث بعد التثبيت: <code>CYD-Photo</code><br>SHA256: 8675a5d75cf35217d780c457852e1140e0656d3ef00c7152363a60427579e43f</p>
+    <p class="meta">النسخة: 1.3 • الملف: CYD-Photo-v1.3.bin • الحجم: 1,244,320 بايت • اسم البلوتوث بعد التثبيت: <code>CYD-Photo</code><br>SHA256: a08d280a6676a7f18b3ef55294c0a205aa5cff3b07abd70c15cb7a386e81e5e9</p>
   </div>
 
   <div class="card">
@@ -61,7 +61,7 @@
 
   <div class="card">
     <h2>فيديو ويوتيوب — بصراحة</h2>
-    <p>الشاشة وحدها ما تكدر تشغّل يوتيوب مباشرة (ما بيها متصفح ولا فك فيديو). الطريق: الموبايل يشغّل الفيديو ويرسل إطارات صغيرة للشاشة بالبلوتوث. المعدل الواقعي: صورة كاملة 320×240 حوالي إطار واحد بالثانية، وإطار 160×120 حوالي 2–4 إطارات بالثانية، و128×96 حوالي 3–6. يعني حركة بسيطة، مو فيديو سلس، والصوت يبقى بالموبايل.</p>
+    <p>الشاشة وحدها ما تكدر تشغّل يوتيوب مباشرة (ما بيها متصفح ولا فك فيديو). الطريق: الموبايل يشغّل الفيديو ويرسل إطارات صغيرة للشاشة بالبلوتوث. المعدل الواقعي: صورة كاملة 240×320 حوالي إطار واحد بالثانية، وإطار 120×160 حوالي 2–4 إطارات بالثانية، و96×128 حوالي 3–6. يعني حركة بسيطة، مو فيديو سلس، والصوت يبقى بالموبايل.</p>
   </div>
 
   <div class="card">
@@ -126,7 +126,7 @@
   (async function () {
     var label = document.getElementById('activateLabel');
     try {
-      var resp = await fetch('./firmware.hex?v=1.2');
+      var resp = await fetch('./firmware.hex?v=1.3');
       if (!resp.ok) throw new Error('firmware download failed: ' + resp.status);
       var hex = (await resp.text()).replace(/\s+/g, '');
       var bytes = new Uint8Array(hex.length / 2);
@@ -134,13 +134,13 @@
       var binUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
       var manifest = {
         name: 'CYD-Photo',
-        version: '1.2',
+        version: '1.3',
         new_install_prompt_erase: true,
         builds: [{ chipFamily: 'ESP32', improv: false, parts: [{ path: binUrl, offset: 0 }] }]
       };
       var manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
       document.getElementById('installBtn').setAttribute('manifest', manifestUrl);
-      label.textContent = '▶ تثبيت CYD-Photo v1.2 — اضغط هنا';
+      label.textContent = '▶ تثبيت CYD-Photo v1.3 — اضغط هنا';
     } catch (e) {
       label.textContent = 'تعذر تجهيز ملف التثبيت — حدّث الصفحة';
       document.getElementById('libErr').style.display = 'block';
