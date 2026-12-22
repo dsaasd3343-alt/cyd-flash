@@ -46,7 +46,7 @@
       <span slot="not-allowed">المتصفح حجب الـ USB — افتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق</span>
     </esp-web-install-button>
     <p class="hint" id="clickHint" style="display:none">بعد ما تدوس تثبيت، لازم تطلع نافذة صغيرة تختار بيها منفذ الـ USB (مثل USB Serial أو CP210x). إذا ما طلع شي، تأكد إن الكابل ينقل بيانات وإنك فاتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق.</p>
-    <p class="meta">النسخة: 1.0.0 • الملف: CYD-Photo-v1.0.bin • الحجم: 1,239,232 بايت • اسم البلوتوث بعد التثبيت: <code>CYD-Photo</code><br>SHA256: 025ca53e463a8f9276fa2682563c0fc368ec383672577f6bd7514f8dafd3b967</p>
+    <p class="meta">النسخة: 1.0.1 • الملف: CYD-Photo-v1.0.bin • الحجم: 1,239,392 بايت • اسم البلوتوث بعد التثبيت: <code>CYD-Photo</code><br>SHA256: 2a5027b54b6a8f85d61d8922a3cd7c28dfe9e8b481dd2ca445e40fae1fc30d15</p>
   </div>
 
   <div class="card">
@@ -120,22 +120,21 @@
     if (!componentReady()) document.getElementById('libErr').style.display = 'block';
   });
 
-  // The firmware is stored base64-encoded (firmware.b64) so it can be
+  // The firmware is stored hex-encoded (firmware.hex) so it can be
   // published as text; decode it here and hand ESP Web Tools a manifest
   // that points at the decoded binary blob.
   (async function () {
     var label = document.getElementById('activateLabel');
     try {
-      var resp = await fetch('./firmware.b64');
+      var resp = await fetch('./firmware.hex?v=1.0.1');
       if (!resp.ok) throw new Error('firmware download failed: ' + resp.status);
-      var b64 = (await resp.text()).replace(/\s+/g, '');
-      var bin = atob(b64);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var hex = (await resp.text()).replace(/\s+/g, '');
+      var bytes = new Uint8Array(hex.length / 2);
+      for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
       var binUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
       var manifest = {
         name: 'CYD-Photo',
-        version: '1.0.0',
+        version: '1.0.1',
         new_install_prompt_erase: true,
         builds: [{ chipFamily: 'ESP32', improv: false, parts: [{ path: binUrl, offset: 0 }] }]
       };
