@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تثبيت CYD-Photo v1.21 — إشعارات وصور</title>
+<title>تثبيت CYD-Photo v1.22 — إشعارات وصور</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; background: #0b1220; color: #eef2ff; margin: 0; padding: 24px 16px 64px; }
@@ -46,7 +46,7 @@
       <span slot="not-allowed">المتصفح حجب الـ USB — افتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق</span>
     </esp-web-install-button>
     <p class="hint" id="clickHint" style="display:none">بعد ما تدوس تثبيت، لازم تطلع نافذة صغيرة تختار بيها منفذ الـ USB (مثل USB Serial أو CP210x). إذا ما طلع شي، تأكد إن الكابل ينقل بيانات وإنك فاتح الصفحة من كروم على الكمبيوتر، مو من داخل تطبيق.</p>
-    <p class="meta">النسخة: 1.21 • الملف: CYD-Photo-v1.21.bin • الحجم: 1,373,440 بايت • اسم البلوتوث بعد التثبيت: <code>CYD-Photo</code><br>SHA256: ee164664964a7bb96e0653a02cc8d53fe308616d82ae09c13081a145a0ae6e60</p>
+    <p class="meta">النسخة: 1.22 • الملف: CYD-Photo-v1.22.bin • الحجم: 1,373,440 بايت • اسم البلوتوث بعد التثبيت: <code>CYD-Photo</code><br>SHA256: 67f9717a00e43cdd4c33377ccaf99321c4e60f9c7c28fa5c7764c0f487f75d63</p>
   </div>
 
   <div class="card">
@@ -126,7 +126,7 @@
   (async function () {
     var label = document.getElementById('activateLabel');
     try {
-      var resp = await fetch('./firmware.hex?v=1.21');
+      var resp = await fetch('./firmware.hex?v=1.22');
       if (!resp.ok) throw new Error('firmware download failed: ' + resp.status);
       var hex = (await resp.text()).replace(/\s+/g, '');
       var bytes = new Uint8Array(hex.length / 2);
@@ -134,13 +134,13 @@
       var binUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
       var manifest = {
         name: 'CYD-Photo',
-        version: '1.21',
+        version: '1.22',
         new_install_prompt_erase: true,
         builds: [{ chipFamily: 'ESP32', improv: false, parts: [{ path: binUrl, offset: 0 }] }]
       };
       var manifestUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
       document.getElementById('installBtn').setAttribute('manifest', manifestUrl);
-      label.textContent = '▶ تثبيت CYD-Photo v1.21 — اضغط هنا';
+      label.textContent = '▶ تثبيت CYD-Photo v1.22 — اضغط هنا';
     } catch (e) {
       label.textContent = 'تعذر تجهيز ملف التثبيت — حدّث الصفحة';
       document.getElementById('libErr').style.display = 'block';
